@@ -1,0 +1,7 @@
+streamlit>=1.32.0
+numpy
+pandas
+joblib
+shap
+matplotlib
+xgboost
