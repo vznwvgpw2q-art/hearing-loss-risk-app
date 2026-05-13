@@ -131,17 +131,16 @@ def render_gauge(label, p):
     st.markdown(html_code, unsafe_allow_html=True)
 
 
-
 # ========== 5️⃣ 执行预测 ==========
 if st.button("Predict"):
     try:
         # XGBoost 预测
-        proba_xgb = float(model_xgb.predict_proba(X_input)[:, 1])
+        proba_xgb = to_scalar(model_xgb.predict_proba(X_input)[:, 1])
         pct_xgb = proba_xgb * 100
         st.success(f"Machine learning model (XGBoost) predicted probability of hearing loss: **{pct_xgb:.1f}%**")
 
         # Logistic 模型预测
-        proba_lr = predict_lr_proba(X_input)
+        proba_lr = to_scalar(predict_lr_proba(X_input))
         pct_lr = proba_lr * 100
         st.success(f"Traditional logistic regression model predicted probability of hearing loss: **{pct_lr:.1f}%**")
 
