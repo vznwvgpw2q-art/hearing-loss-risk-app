@@ -5,7 +5,8 @@ import pandas as pd
 import streamlit as st
 import shap
 import matplotlib.pyplot as plt
-
+def to_scalar(x):
+    return float(np.asarray(x).ravel()[0])
 # ========== 页面配置 ==========
 st.set_page_config(page_title="Hearing Loss Risk Prediction", layout="wide")
 
